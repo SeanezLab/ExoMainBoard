@@ -99,6 +99,7 @@ FSMStruct state;
 
 
 
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -226,6 +227,10 @@ int main(void)
   motor_trajectory_init(&m1_traj, 1);
   motor_trajectory_init(&m2_traj, 2);
   vibro_cmd_init(&vibro_cmd);
+
+  // Set out initial state
+  state.state = COMMAND_MODE;
+  update_fsm(&state, TRANSPARENCY_TGL);
 
   // Lastly, turn on our event loops and set our sampling rate
   if (!set_sampling_rate(DATA_TX_SENDING_RATE))

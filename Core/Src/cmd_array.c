@@ -21,8 +21,8 @@ void motor_cmd_init(MotorCommand* m_cmd, uint8_t motor_id)
 {
 	m_cmd->motor_id = motor_id;
 	m_cmd->des_pos = 0; //Initialize with all zeros
-	m_cmd->des_mode = 0; //Start with the motor disabled
-	m_cmd->last_mode = 0; // Set the last mode to 0.
+	m_cmd->des_mode = 1; //Start with the motor disabled
+	m_cmd->last_mode = 1; // Set the last mode to 0.
 	m_cmd->des_v = 0;
 	m_cmd->svd_v = 0;
 	if (motor_id == 1)
